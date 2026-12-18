@@ -1,0 +1,20 @@
+[package]
+name = "clipbox"
+version = "0.1.0"
+edition = "2024"
+description = "Lightweight Rust clipboard history manager for Ubuntu 26 (text + rich text formatting, max 10 items, Super+V popup)"
+
+[dependencies]
+base64 = "0.22"
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+x11rb = { version = "0.13", features = ["xfixes"] }
+zbus = { version = "5", features = ["blocking-api"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
