@@ -31,6 +31,15 @@ Script `install.sh` sẽ tự động:
 - `clipbox list` — Xem danh sách mục đang lưu trong terminal
 - `clipbox clear` — Xóa toàn bộ lịch sử
 
+## Gỡ cài đặt
+
+```bash
+chmod +x uninstall.sh
+./uninstall.sh
+```
+
+(Dùng `./uninstall.sh --keep-data` nếu muốn giữ lại lịch sử clipboard trong `~/.local/share/clipbox`.)
+
 ## Tự động dán qua `/dev/uinput` (tùy chọn)
 
 Mặc định ClipBox tự dán qua GNOME RemoteDesktop Portal mà không cần `sudo`. Nếu bạn muốn dùng trực tiếp `/dev/uinput` thay vì Portal, chạy 1 lần:
