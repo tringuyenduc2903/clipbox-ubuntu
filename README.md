@@ -19,9 +19,10 @@ chmod +x install.sh
 ```
 
 Script `install.sh` sẽ tự động:
-1. Build bản release (`cargo build --release`) và cài vào `~/.local/bin/clipbox`.
-2. Tạo và kích hoạt `systemd --user` service (`clipbox.service`) để tự chạy nền khi đăng nhập.
-3. Gán phím tắt `Super+V` mở popup `clipbox show` (chuyển bảng thông báo GNOME sang `Super+M`).
+1. Kiểm tra và cài đặt thư viện `libxkbcommon-x11-0` trước khi biên dịch (nếu chưa có).
+2. Build bản release (`cargo build --release`) và cài vào `~/.local/bin/clipbox`.
+3. Tạo và kích hoạt `systemd --user` service (`clipbox.service`) để tự chạy nền khi đăng nhập.
+4. Gán phím tắt `Super+V` mở popup `clipbox show` (chuyển bảng thông báo GNOME sang `Super+M`).
 
 ## Các lệnh CLI
 

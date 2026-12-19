@@ -6,15 +6,28 @@ BIN_DIR="$HOME/.local/bin"
 SERVICE_DIR="$HOME/.config/systemd/user"
 BIN_PATH="$BIN_DIR/clipbox"
 
-echo "==> 1. Build bản release của clipbox..."
+echo "==> 1. Kiểm tra và cài đặt libxkbcommon-x11-0..."
+if ! dpkg-query -W -f='${Status}' libxkbcommon-x11-0 2>/dev/null | grep -q "install ok installed"; then
+    if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
+        apt-get update
+        apt-get install -y libxkbcommon-x11-0
+    else
+        sudo apt-get update
+        sudo apt-get install -y libxkbcommon-x11-0
+    fi
+else
+    echo "    Đã cài đặt sẵn libxkbcommon-x11-0."
+fi
+
+echo "==> 2. Build bản release của clipbox..."
 cd "$SCRIPT_DIR"
 cargo build --release
 
-echo "==> 2. Cài đặt binary vào $BIN_PATH..."
+echo "==> 3. Cài đặt binary vào $BIN_PATH..."
 mkdir -p "$BIN_DIR"
 install -m 755 "$SCRIPT_DIR/target/release/clipbox" "$BIN_PATH"
 
-echo "==> 3. Tạo systemd user service (tự chạy nền khi đăng nhập)..."
+echo "==> 4. Tạo systemd user service (tự chạy nền khi đăng nhập)..."
 mkdir -p "$SERVICE_DIR"
 cat > "$SERVICE_DIR/clipbox.service" <<EOF
 [Unit]
@@ -35,7 +48,7 @@ EOF
 systemctl --user daemon-reload
 systemctl --user enable --now clipbox.service
 
-echo "==> 4. Gán phím tắt Super+V (Window+V) trên GNOME..."
+echo "==> 5. Gán phím tắt Super+V (Window+V) trên GNOME..."
 if command -v gsettings >/dev/null 2>&1; then
     # Gỡ <Super>v khỏi toggle-message-tray (vẫn giữ <Super>m cho bảng thông báo)
     gsettings set org.gnome.shell.keybindings toggle-message-tray "['<Super>m']" || true
